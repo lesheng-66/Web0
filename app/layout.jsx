@@ -14,6 +14,7 @@ import "../css/nav.css";
 import "../css/cards.css";
 import "../css/lab.css";
 import "../css/responsive.css";
+import Script from "next/script";
 
 export const metadata = {
   title: "zero to tech",
@@ -24,6 +25,16 @@ export default function RootLayout({ children }) {
   return (
     <html lang="zh-CN">
       <body>
+        <Script id="google-analytics-init" strategy="beforeInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
+        <Script
+          id="google-tag-manager"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-54VQR67B"
+          strategy="beforeInteractive"
+        />
         <div className="app-shell">
           <div className="page-shell">
             <main className="page-content">{children}</main>
